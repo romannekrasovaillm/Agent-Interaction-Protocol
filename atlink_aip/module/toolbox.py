@@ -133,7 +133,7 @@ class ToolBox:
     
     async def start(self):
         """Start the tool server."""
-        self._server = ToolServer(self.toolbox_info, self._call_tool_handler)
+        self._server = ToolServer(self.toolbox_info, self._call_tool_handler,  self.host_address)
         await self._server.start()
         return self
 

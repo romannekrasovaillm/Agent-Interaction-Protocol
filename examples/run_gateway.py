@@ -15,7 +15,7 @@ async def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--host_address", default="localhost:50000")
+    parser.add_argument("--host_address", default="0.0.0.0:50000")
     parser.add_argument("--gateway_id", default="example_gateway")
     args = parser.parse_args()
 

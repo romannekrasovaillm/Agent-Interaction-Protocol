@@ -25,6 +25,7 @@ class AgentService(AgentServiceServicer):
     
     def __init__(self,
                  agent_info: pb2.AgentInfo,
+                 host_address: str,
                  heartbeat_interval: int = 10
                  ):
         """
@@ -45,7 +46,7 @@ class AgentService(AgentServiceServicer):
         #creat agent info
         self.agent_info = agent_info
         self.agent_id = self.agent_info.agent_id
-        self.address = self.agent_info.address
+        self.address = host_address
 
         # init peers dict
         self._peers: Dict[str, Union[AgentInfo, ToolBoxInfo]] = {}
