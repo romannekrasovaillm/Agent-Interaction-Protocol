@@ -8,6 +8,7 @@ Created on Thu Apr 24 16:00:41 2025
 import uuid
 from typing import Dict, List, Union
 
+from .utils import get_server_address
 from ..grpc_service.type import AgentInfo, ToolBoxInfo
 from ..module.host import GatewayHost
 from ..logger import LoggerManager
@@ -31,7 +32,7 @@ class Gateway:
             gateway_id: Unique identifier for gateway
         """
         self.host_address = host_address
-        self.service_address = service_address if service_address else host_address
+        self.service_address = service_address if service_address else get_server_address(host_address)
         self.gateway_id = gateway_id if gateway_id else f"gateway_{str(uuid.uuid4())}"
 
         # Create the gateway service
