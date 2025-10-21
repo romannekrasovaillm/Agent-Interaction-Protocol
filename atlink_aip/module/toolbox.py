@@ -8,8 +8,10 @@ Created on Tue Jun 17 9:36:12 2025
 import uuid
 import asyncio
 from typing import Callable, List
+
 from .base import Tool
 from .server import ToolServer
+from .utils import get_server_address
 from ..grpc_service.type import ToolInfo, ToolBoxInfo, ToolRequest, ToolResponse
 from ..logger import LoggerManager
 
@@ -46,7 +48,7 @@ class ToolBox:
             tools: Optional list of initial tools to register in this toolbox
         """
         self.host_address = host_address
-        self.service_address = service_address if service_address else host_address
+        self.service_address = service_address if service_address else get_server_address(host_address)
         self.toolbox_id = toolbox_id if toolbox_id else f"toolbox_{str(uuid.uuid4())}"
         self.name = name if name else self.toolbox_id
         self.domain = domain
@@ -133,7 +135,7 @@ class ToolBox:
     
     async def start(self):
         """Start the tool server."""
-        self._server = ToolServer(self.toolbox_info, self._call_tool_handler)
+        self._server = ToolServer(self.toolbox_info, self._call_tool_handler,  self.host_address)
         await self._server.start()
         return self
 

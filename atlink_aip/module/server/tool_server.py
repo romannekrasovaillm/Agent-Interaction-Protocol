@@ -14,8 +14,8 @@ from ...session import ToolServerSession
 
 
 class ToolServer(ToolService):
-    def __init__(self, toolbox_info: ToolBoxInfo, process_request_func: Callable):
-        super().__init__(toolbox_info.to_grpc())
+    def __init__(self, toolbox_info: ToolBoxInfo, process_request_func: Callable,  host_address: str):
+        super().__init__(toolbox_info.to_grpc(), host_address)
         self.process_request_func = process_request_func
 
     async def CallTool(self, request, context):

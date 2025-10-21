@@ -23,6 +23,7 @@ class ToolService(ToolServiceServicer):
     
     def __init__(self,
                  toolbox_info: pb2.ToolBoxInfo,
+                 host_address: str,
                  heartbeat_interval: int = 10):
         """
         Initialize a new Tool instance.
@@ -38,7 +39,7 @@ class ToolService(ToolServiceServicer):
         """
         self.toolbox_info = toolbox_info
         self.toolbox_id = self.toolbox_info.toolbox_id
-        self.address = self.toolbox_info.address
+        self.address = host_address
 
         # init gateway address
         self._gateway_address = None
