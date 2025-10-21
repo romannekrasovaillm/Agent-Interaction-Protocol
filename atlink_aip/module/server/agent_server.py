@@ -14,8 +14,8 @@ from ...session import AgentServerSessionManager
 
 
 class AgentServer(AgentService):
-    def __init__(self, agent_info: AgentInfo):
-        super().__init__(agent_info.to_grpc())
+    def __init__(self, agent_info: AgentInfo, host_address: str):
+        super().__init__(agent_info.to_grpc(), host_address)
         self.session_mgr = AgentServerSessionManager(self._logger)
 
     async def receive_request(self):

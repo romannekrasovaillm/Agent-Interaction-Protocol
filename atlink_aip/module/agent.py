@@ -10,6 +10,7 @@ import uuid
 import time
 from typing import Dict, List, Optional, Callable, Any, Union
 
+from .utils import get_server_address
 from ..grpc_service.type import AgentInfo, TaskInfo, AgentMessage, ToolResponse
 from ..grpc_service.type import AgentSkill, SessionStatus, TaskStatus, Mode, ContentItem
 from ..grpc_service import GatewayServiceStub
@@ -51,7 +52,7 @@ class Agent:
             skills: List of skills this agent possesses
         """
         self.host_address = host_address
-        self.service_address = service_address if service_address else host_address
+        self.service_address = service_address if service_address else get_server_address(host_address)
         self.agent_id = agent_id if agent_id else f"agent_{str(uuid.uuid4())}"
         self.name = name if name else self.agent_id
         self.domain = domain
@@ -98,7 +99,7 @@ class Agent:
     
     async def start(self):
         """Start the agent server."""
-        self._server = AgentServer(self.agent_info)
+        self._server = AgentServer(self.agent_info, self.host_address)
         await self._server.start()
         return self
     

@@ -23,8 +23,8 @@ async def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--gateway_address", default="localhost:50000")
-    parser.add_argument("--host_address", default="localhost:51000")
+    parser.add_argument("--gateway_address", default="0.0.0.0:50000")
+    parser.add_argument("--host_address", default="0.0.0.0:51000")
     parser.add_argument("--toolbox_name", default="Math Box")
     parser.add_argument("--toolbox_id", default="example_tool")
     args = parser.parse_args()

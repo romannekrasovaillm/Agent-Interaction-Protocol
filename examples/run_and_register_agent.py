@@ -86,8 +86,8 @@ if __name__ == "__main__":
 
     parser.add_argument("--agent_id", default="example_agent")
     parser.add_argument("--agent_name", default="LLM Agent")
-    parser.add_argument("--gateway_address", default="localhost:50000")
-    parser.add_argument("--host_address", default="localhost:52000")
+    parser.add_argument("--gateway_address", default="0.0.0.0:50000")
+    parser.add_argument("--host_address", default="0.0.0.0:52000")
     args = parser.parse_args()
 
     print(args.llm_url)
